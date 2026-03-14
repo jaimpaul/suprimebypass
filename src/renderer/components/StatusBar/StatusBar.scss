@@ -1,0 +1,48 @@
+.status-bar {
+    height: 32px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    z-index: 90;
+
+    &__section {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    &__icon {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.5);
+
+        &--up {
+            color: #4caf50;
+        }
+
+        &--down {
+            color: #f44336;
+        }
+    }
+
+    &__label {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    &__value {
+        color: #4facfe;
+        font-weight: 600;
+        font-family: 'JetBrains Mono', monospace;
+    }
+}

@@ -1,0 +1,144 @@
+.sidebar {
+    width: 240px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+    position: relative;
+    z-index: 90;
+
+    &--collapsed {
+        width: 70px;
+
+        .sidebar__header {
+            justify-content: center;
+            padding: 16px 0;
+        }
+
+        .sidebar__link {
+            justify-content: center;
+            padding: 12px 0;
+        }
+    }
+
+    &__header {
+        padding: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__engine-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.8);
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #666;
+
+            &.active {
+                background: #4caf50;
+                box-shadow: 0 0 10px #4caf50;
+                animation: pulse-green 2s infinite;
+            }
+        }
+    }
+
+    &__toggle {
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    }
+
+    &__nav {
+        flex: 1;
+        padding: 16px 0;
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: all 0.2s;
+        position: relative;
+        margin: 4px 8px;
+        border-radius: 8px;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        &.active {
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+
+            .sidebar__icon {
+                color: white;
+            }
+        }
+    }
+
+    &__icon {
+        font-size: 18px;
+        min-width: 24px;
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    &__label {
+        margin-left: 12px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    &__badge {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 600;
+    }
+
+    &__footer {
+        padding: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    &__version {
+        line-height: 1.5;
+    }
+
+    &__build {
+        font-size: 10px;
+    }
+}
+
+@keyframes pulse-green {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}

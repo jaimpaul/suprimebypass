@@ -1,0 +1,100 @@
+{
+  "name": "supreme-bypass",
+  "version": "1.0.0",
+  "description": "Профессиональный обходчик DPI с реальным C++ движком",
+  "main": "dist/main/main.js",
+  "author": "Supreme Bypass Team",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "start:dev": "cross-env NODE_ENV=development electron .",
+    "build": "npm run build:main && npm run build:renderer",
+    "build:main": "tsc --project src/main/tsconfig.json",
+    "build:renderer": "webpack --config webpack.config.js",
+    "build:engine": "cd src/engine && cmake --build build --config Release",
+    "package": "npm run build && electron-builder",
+    "package:win": "npm run build && electron-builder --win",
+    "lint": "eslint src --ext ts,tsx",
+    "clean": "rimraf dist build release"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-redux": "^8.1.3",
+    "@reduxjs/toolkit": "^1.9.7",
+    "react-router-dom": "^6.20.1",
+    "axios": "^1.6.2",
+    "socket.io-client": "^4.5.4",
+    "chart.js": "^4.4.1",
+    "react-chartjs-2": "^5.2.0",
+    "react-icons": "^4.12.0",
+    "clsx": "^2.0.0",
+    "date-fns": "^2.30.0",
+    "electron-log": "^5.0.1",
+    "electron-updater": "^6.1.7",
+    "node-abi": "^3.54.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "electron-devtools-installer": "^3.2.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "ts-loader": "^9.5.1",
+    "css-loader": "^6.8.1",
+    "style-loader": "^3.3.3",
+    "html-webpack-plugin": "^5.5.4",
+    "cross-env": "^7.0.3",
+    "rimraf": "^5.0.5",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "sass": "^1.69.5",
+    "sass-loader": "^13.3.3"
+  },
+  "build": {
+    "appId": "com.supreme-bypass.app",
+    "productName": "Supreme Bypass",
+    "copyright": "Copyright © 2026 Supreme Bypass",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "bin/**/*",
+      "node_modules/**/*",
+      "!**/*.ts",
+      "!**/*.tsx",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.ico",
+      "publisherName": "Supreme Bypass",
+      "certificateFile": "cert.p12"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Supreme Bypass"
+    },
+    "publish": {
+      "provider": "github",
+      "releaseType": "release"
+    }
+  }
+}

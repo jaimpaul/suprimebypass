@@ -1,0 +1,114 @@
+.title-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+    background: rgba(10, 10, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    -webkit-app-region: drag;
+    user-select: none;
+    position: relative;
+    z-index: 100;
+
+    &__drag-area {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        padding-left: 16px;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+
+        &-icon {
+            font-size: 18px;
+        }
+
+        &-text {
+            color: #fff;
+            font-size: 14px;
+        }
+    }
+
+    &__badge {
+        background: #4facfe;
+        color: white;
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 8px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        -webkit-app-region: no-drag;
+    }
+
+    &__stats {
+        display: flex;
+        gap: 16px;
+        margin-left: 24px;
+        -webkit-app-region: no-drag;
+    }
+
+    &__stat {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 4px 8px;
+        border-radius: 4px;
+
+        &-label {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        &-value {
+            color: #4facfe;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    }
+
+    &__controls {
+        display: flex;
+        height: 100%;
+        -webkit-app-region: no-drag;
+    }
+
+    &__platform-icon {
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 14px;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    &__button {
+        width: 46px;
+        height: 100%;
+        border: none;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        &--close:hover {
+            background: #e74c3c;
+            color: white;
+        }
+    }
+}

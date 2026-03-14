@@ -1,0 +1,72 @@
+.layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    overflow: hidden;
+
+    &__main {
+        display: flex;
+        flex: 1;
+        min-height: 0;  // Важно для flexbox
+        position: relative;
+    }
+
+    &__content {
+        flex: 1;
+        padding: 24px;
+        overflow-y: auto;
+        transition: margin-left 0.3s ease;
+        position: relative;
+
+        &-inner {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        &.expanded {
+            margin-left: -200px;  // Компенсация при свернутом сайдбаре
+        }
+    }
+
+    &.engine-running {
+        &::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            animation: pulse 2s infinite;
+            z-index: 1000;
+        }
+    }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+// Скроллбар
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+}
